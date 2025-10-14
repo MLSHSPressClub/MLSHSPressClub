@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>School Press Club</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>📰 School Press Club</h1>
+    </header>
+
+    <!-- Latest Issue Section (Auto-loaded) -->
+    <section id="latest-issue">
+        <h2>Latest Issue: <span id="latest-title">Loading...</span></h2>
+        <div align="center" id="latest-pdf-container" class="pdf-container">
+            <iframe id="latest-pdf" class="pdf-viewer" frameborder="0"></iframe>
+        </div>
+    </section>
+
+    <!-- Join Form -->
+    <section class="form-section">
+        <!----><h2>Join the Club</h2>
+        <form action="https://formsubmit.co/jasper.swingler@student.education.wa.edu.au" method="POST">
+            <input type="hidden" name="_cc" value="jonathan.thackrah@student.education.wa.edu.au">
+            <input type="hidden" name="_subject" value="New submission!">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="number" name="year" placeholder="Year" required>
+            <input type="email" name="email" placeholder="School Email" required>
+            <input type="hidden" name="_next" value="https://yourusername.github.io/thanks.html">
+            <input type="hidden" name="_webhook" value="https://script.google.com/macros/s/AKfycbwjJOlhDZrYzzb-vqFXE1WevpD9yAcAD5DfvXAjg9U01e1GFPjd2wp6eTXvfuIEmQ3S_Q/exec">
+            <button type="submit">Submit</button>
+        </form><!---->
+        <!--<iframe data-tally-src="https://tally.so/embed/wvZy6Q?alignLeft=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="100" frameborder="0" marginheight="0" marginwidth="0" title="Join Press Club"></iframe>
+<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+<!---->    </section>
+
+    <footer>
+        <a href="archive.html">View All Issues →</a>
+    </footer>
+
+    <!-- Fetch and display latest PDF -->
+    <script>
+        // Load press-data.json from Google Drive
+        fetch('https://script.google.com/macros/s/AKfycbylZSQ-VuhFx2o3VmWRElqE0tavlq11lFbDrcu_Z2wmRh-Ba51VBCwWUgVuRzCTdxHL/exec')
+.then(response => response.json())
+    .then(data => {
+      console.log(data); // Debugging
+      
+      // Render PDFs - THIS MUST BE INSIDE THE .then() BLOCK
+      const latestPdf = data.pdfs[0];
+      document.getElementById('latest-pdf').src = latestPdf.embedUrl;
+    })
+    .catch(error => console.error('Error loading PDFs:', error));
+    </script>
+    <script src="pdf-auto-size.js"></script>
+</body>
+</html>
