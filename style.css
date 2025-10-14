@@ -108,3 +108,7 @@ a:hover {
     height: 100%;
     border: none;
 }
+
+input[type="submit"] {
+    color: grey;
+}
